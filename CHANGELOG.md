@@ -6,6 +6,23 @@ All notable changes to `tilttek/escape-room` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Added
+
+- `Room::$resetSeconds`, 0 to 14 400: the time the staff needs to set the room again once a team leaves.
+  `EscapeRooms::readyAt()` says when the room is ready for the next team, from the end of the game or the latest it can
+  end, and `Booking\Session::clashesWith()` whether two sessions of a room need it at the same time.
+- `Room::$choices` and `Room::choicesOf()`: the options shown for a multiple-choice puzzle, 2 to 12 distinct labels.
+  `EscapeRooms::choose()` checks the pick, refuses a pick from a page that showed other options than the room offers
+  now, and keeps in `Game::$choices` a `ChoiceMade` per pick: the puzzle, the options shown, the one picked and when.
+- `Game::toArray()` writes the journal of choices under `choices`; `Game::fromArray()` reads a game written without it
+  with an empty journal.
+
+### Changed
+
+- Accepts `tilttek/puzzle-builder` 0.2, the minor version its main branch opens, as well as 0.1.1.
+
 ## 0.1.1-alpha - 2026-12-01
 
 ### Security
@@ -37,8 +54,8 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   `Store\InMemorySessionReservations`.
 - `Reservation\BookableSessionReservations`: the reservations on `phil/reservation` (suggested), a room a `Bookable`
   whose capacity is its largest team and a session an interval of it, a private booking the whole capacity, the
-  violations of the `Bookable` told as refusals; `Reservation\Contract\RoomBookables` for the opening hours and rules of each
-  room; `Contract\SeatLedger`, deciding and writing under one lock per session, with `Store\InMemorySeatLedger`.
+  violations of the `Bookable` told as refusals; `Reservation\Contract\RoomBookables` for the opening hours and rules of
+  each room; `Contract\SeatLedger`, deciding and writing under one lock per session, with `Store\InMemorySeatLedger`.
 - `EscapeRooms::ERASED_KIND`: a team, a party or a host of the kind `erased` given by the caller refused with
   `InvalidRoom::erased()`; only an erasure writes one.
 - `Event\GameStarted`, `Event\GamePaused`, `Event\GameResumed`, `Event\HintRequested`, `Event\HintPushed`,
