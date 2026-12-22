@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d75cb5616c81421dd5ea77bd7c58dfabba6055f4cb6f0fe16c76d8ea02662370 -->
+<!-- phil-dev source-sha256=28cc78698f977fed50d39b80aee0bd1143d1053bea4abb8837f3b1547576de39 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `tilttek/escape-room` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Corrigé
+
+- L'heure où la salle est prête et la fin d'une partie au temps écoulé sont justes autour d'un changement d'heure, quand
+  l'horloge est dans un fuseau qui en a un : l'écart était d'une heure.
 
 ## 0.2.0-alpha - 2026-12-18
 
